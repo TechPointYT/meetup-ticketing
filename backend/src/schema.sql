@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS users(user_id SERIAL PRIMARY KEY, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, user_role TEXT DEFAULT 'guest', created_at TIMESTAMPTZ DEFAULT NOW() );
+CREATE TABLE IF NOT EXISTS events(event_id SERIAL PRIMARY KEY, event_name TEXT NOT NULL, 
+event_date TIMESTAMPTZ, max_capacity INTEGER CHECK (max_capacity >= 0), tickets_sold INTEGER DEFAULT 0 CHECK (tickets_sold >= 0 AND tickets_sold <= max_capacity), price INTEGER NOT NULL CHECK(price > 0), created_at TIMESTAMPTZ DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS tickets(ticket_id SERIAL PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(user_id), event_id INTEGER NOT NULL REFERENCES events(event_id), check_in_status TIMESTAMPTZ, created_at TIMESTAMPTZ DEFAULT NOW() );

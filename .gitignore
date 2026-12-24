@@ -9,7 +9,7 @@
 
 # Node modules and dependency files
 /node_modules/
-
+/dist/
 # Environment files
 /.env
 
