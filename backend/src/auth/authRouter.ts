@@ -4,6 +4,7 @@ import {hash, compare} from 'bcrypt';
 import {pool} from '../db.js'; 
 import {rateLimit} from 'express-rate-limit';
 import jwt from 'jsonwebtoken';
+import {requireAuth, requireRole} from '../middleware/authMiddleware.js'
  
 
 const authRouter = Router();
@@ -52,6 +53,15 @@ authRouter.post('/login', limiter ,async (req: Request, res:Response) => {
     }  catch(error){
         res.status(500).json("ERROR EXPERIENCED");
     }
+});
+
+authRouter.get('/me',requireAuth, async (req: Request, res: Response)=>{
+    const userId = req.userId;
+    const role = req.role;
+    return res.status(200).json({
+        "userId": userId,
+        "role": role
+    });
 });
 
 export default authRouter;
